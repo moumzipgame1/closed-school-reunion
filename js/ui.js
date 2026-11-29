@@ -623,8 +623,8 @@
     $('titleMark').hidden = dex().indexOf('H') < 0;
     var ti = $('titleImg');
     ti.onload = function () { ti.hidden = false; };
-    ti.onerror = function () { if (ti.src.indexOf('/web/') >= 0) ti.src = pngURL('s01'); else ti.hidden = true; };
-    ti.src = webURL('s01');
+    ti.onerror = function () { if (ti.src.indexOf('/web/') >= 0) ti.src = 'assets/img/ui_title_board.png'; else ti.hidden = true; };
+    ti.src = 'assets/img/web/ui_title_board.webp';
     preloadAround(1);
     if (window.ReunionCounter.enabled) {
       window.ReunionCounter.get().then(function (n) {
