@@ -1,18 +1,27 @@
-/* 동창회가 열린 횟수 — '시작하기'를 누를 때마다 1씩 센다 (Firebase Realtime Database REST, SDK 없음). */
+/* 동창회가 열린 횟수 — 새 게임을 시작할 때마다 1씩 센다.
+   다른 moumzip 게임과 같은 Firestore(REST, SDK 없음)를 쓴다: 문서 stats/<counterDoc>, 필드 n. */
 (function () {
   var cfg = window.CSR_CONFIG || {};
-  var base = (cfg.firebaseDbUrl || '').replace(/\/+$/, '');
-  var url = base ? base + '/' + cfg.counterPath + '.json' : '';
+  var on = !!(cfg.projectId && cfg.apiKey && cfg.counterDoc);
+  var root = 'https://firestore.googleapis.com/v1/';
+  var doc = 'projects/' + cfg.projectId + '/databases/(default)/documents/stats/' + cfg.counterDoc;
   window.ReunionCounter = {
-    enabled: !!url,
+    enabled: on,
     get: function () {
-      if (!url) return Promise.resolve(null);
-      return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      if (!on) return Promise.resolve(null);
+      return fetch(root + doc + '?key=' + cfg.apiKey)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { return j ? +((j.fields && j.fields.n && j.fields.n.integerValue) || 0) : null; })
+        .catch(function () { return null; });
     },
     add: function () {
-      if (!url) return Promise.resolve(null);
-      return fetch(url, { method: 'PUT', body: JSON.stringify({ '.sv': { increment: 1 } }) })
-        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      if (!on) return Promise.resolve(null);
+      return fetch(root + 'projects/' + cfg.projectId + '/databases/(default)/documents:commit?key=' + cfg.apiKey, {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ writes: [{ transform: { document: doc,
+          fieldTransforms: [{ fieldPath: 'n', increment: { integerValue: '1' } }] } }] })
+      }).then(function (r) { return r.ok; }).catch(function () { return null; });
     }
   };
 })();

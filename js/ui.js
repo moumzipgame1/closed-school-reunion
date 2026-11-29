@@ -628,7 +628,7 @@
     preloadAround(1);
     if (window.ReunionCounter.enabled) {
       window.ReunionCounter.get().then(function (n) {
-        if (typeof n === 'number') { $('tCount').hidden = false; $('tCount').textContent = '지금까지 열린 동창회 ' + n.toLocaleString('ko-KR') + '번'; }
+        if (typeof n === 'number' && n > 0) { $('tCount').hidden = false; $('tCount').textContent = '지금까지 열린 동창회 ' + n.toLocaleString('ko-KR') + '번'; }
       });
     }
   }
