@@ -644,12 +644,14 @@
     if (LS.get(SAVE) && !confirmNew()) return;
     start(null);
   });
+  var confirmTimer;
   function confirmNew() {
     var b = $('tStart');
-    if (b.dataset.confirm) { delete b.dataset.confirm; return true; }
+    if (b.dataset.confirm) { clearTimeout(confirmTimer); delete b.dataset.confirm; b.textContent = '시작하기'; return true; }
     b.dataset.confirm = '1';
     b.textContent = '처음부터 다시 시작하기 (이어하던 기록은 지워진다)';
-    setTimeout(function () { delete b.dataset.confirm; b.textContent = '시작하기'; }, 4000);
+    clearTimeout(confirmTimer);
+    confirmTimer = setTimeout(function () { delete b.dataset.confirm; b.textContent = '시작하기'; }, 4000);
     return false;
   }
   $('tContinue').addEventListener('click', function () { var cp = LS.get(SAVE); if (cp) start(cp); });
