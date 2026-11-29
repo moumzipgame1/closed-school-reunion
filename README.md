@@ -11,7 +11,7 @@
 | `js/story.js` | 대사·장면 데이터 (자동 생성, 직접 고치지 않음) |
 | `js/core.js` | 진행 엔진: 단서·가방·저장·힌트·엔딩 판정 |
 | `js/ui.js` | 화면 표시 |
-| `js/config.js` | Firebase 주소 설정 |
+| `js/config.js` | Firebase(Firestore) 설정 |
 | `js/counter.js` | 동창회가 열린 횟수 집계 |
 | `assets/img/` | 그림 파일 34개를 넣는 곳 |
 | `tools/validate.js` | 자동 검증 |
@@ -44,23 +44,11 @@ node tools/validate.js
 
 ## 동창회가 열린 횟수 (Firebase)
 
-'시작하기'를 누를 때마다 1씩 세고, 시작 화면에 "지금까지 열린 동창회 N번"으로 보여 준다. 주소를 넣기 전에는 꺼져 있다.
+새 게임을 시작할 때마다 1씩 세고, 시작 화면에 "지금까지 열린 동창회 N번"으로 보여 준다(0이면 숨김).
 
-1. Firebase 콘솔에서 프로젝트를 만들고 Realtime Database를 만든다.
-2. 데이터베이스 규칙에 아래를 넣는다. 읽기는 누구나, 쓰기는 1 늘리는 것만 된다.
-   ```json
-   {
-     "rules": {
-       "closed-school-reunion": {
-         "reunions": {
-           ".read": true,
-           ".write": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
-         }
-       }
-     }
-   }
-   ```
-3. 데이터베이스 주소(`https://….firebasedatabase.app`)를 `js/config.js`의 `firebaseDbUrl`에 넣는다.
+- 다른 moumzip 게임과 같은 Firestore 프로젝트 `seryn-onboarding`을 쓴다. 설정은 `js/config.js`.
+- 숫자는 문서 `stats/closed-school-reunion`의 필드 `n`에 쌓인다. 읽기는 문서 GET, 쓰기는 `documents:commit`의 increment 변환(SDK 없음).
+- `projectId`나 `apiKey`를 비우면 집계가 꺼진다.
 
 ## 대사를 고친 뒤
 
