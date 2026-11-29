@@ -488,7 +488,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, .paper::-webkit-scrollbar,
   background: url("../assets/img/web/ui_choice_surface.webp") center / cover, #24312a;
   background-origin: padding-box; background-clip: padding-box;
   border: 12px solid #3a2e24;
-  border-image: url("../assets/img/web/ui_choice_board.webp") 30 / 12px stretch;
+  border-image: url("../assets/img/web/ui_choice_board.webp") 38 / 12px stretch;
   box-shadow: 0 28px 60px rgba(0, 0, 0, .65);
 }
 .board::before { display: none; }
@@ -526,7 +526,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, .paper::-webkit-scrollbar,
   background: url("../assets/img/web/ui_choice_surface.webp") center / cover, #24312a;
   background-origin: padding-box; background-clip: padding-box;
   border: 9px solid #3a2e24;
-  border-image: url("../assets/img/web/ui_choice_board.webp") 30 / 9px stretch;
+  border-image: url("../assets/img/web/ui_choice_board.webp") 38 / 9px stretch;
   box-shadow: 0 10px 22px rgba(0, 0, 0, .45);
 }
 .title-count { position: absolute; left: 0; right: 0; bottom: 4vh; margin: 0; z-index: 1; color: rgba(236, 235, 228, .6); text-shadow: 0 1px 4px rgba(0, 0, 0, .8); }
