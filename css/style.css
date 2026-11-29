@@ -530,3 +530,13 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, .paper::-webkit-scrollbar,
   box-shadow: 0 10px 22px rgba(0, 0, 0, .45);
 }
 .title-count { position: absolute; left: 0; right: 0; bottom: 4vh; margin: 0; z-index: 1; color: rgba(236, 235, 228, .6); text-shadow: 0 1px 4px rgba(0, 0, 0, .8); }
+
+/* 동창회가 열린 횟수: 칠판(분필 받침) 바로 아래 가운데, 분필 글씨 */
+.title-count {
+  position: static; margin: 14px 0 0; z-index: auto;
+  font-family: var(--hand); font-size: clamp(17px, 3.8vw, 22px); line-height: 1.2; text-align: center;
+  color: rgba(236, 235, 228, .65); text-shadow: 0 0 1px rgba(255, 255, 255, .3), 0 1px 4px rgba(0, 0, 0, .6);
+}
+@media (min-aspect-ratio: 6/5) and (min-width: 700px) {
+  .title-count { position: absolute; left: 0; right: 0; bottom: auto; top: calc(100% + var(--S) * .5625 * .03); margin: 0; font-size: calc(var(--S) * .013); }
+}
