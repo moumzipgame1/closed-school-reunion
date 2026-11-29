@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>폐교 동창회</title>
+<meta name="description" content="텍스트 미스터리 게임 《폐교 동창회》">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <section id="title" class="screen title">
+    <div class="title-bg"><img id="titleImg" alt=""></div>
+    <div class="board-wrap">
+      <div class="board">
+        <p class="board-date">11월 21일 토요일</p>
+        <h1 class="board-title"><span class="br">《</span>폐교 동창회<span class="br">》</span></h1>
+        <p id="titleMark" class="board-mark" hidden><span>15</span> 송하람 <span class="ok">○</span></p>
+        <nav class="board-menu">
+          <button class="chalk-btn" id="tStart">시작하기</button>
+          <button class="chalk-btn" id="tContinue" hidden>이어하기</button>
+          <button class="chalk-btn" id="tDex">엔딩 도감</button>
+        </nav>
+        <p class="board-duty">주번</p>
+      </div>
+      <div class="tray" aria-hidden="true"><span class="eraser"></span><span class="stick"></span><span class="stick s2"></span></div>
+      <p id="tCount" class="title-count" hidden></p>
+    </div>
+  </section>
+
+  <section id="play" class="screen play" hidden>
+    <header class="bar">
+      <p class="where"><span id="chNum"></span><span id="chTitle"></span></p>
+      <nav class="tools">
+        <button id="bHint" hidden>힌트</button>
+        <button id="bBag">가방</button>
+        <button id="bNote">수첩</button>
+        <button id="bMenu">메뉴</button>
+      </nav>
+    </header>
+    <figure class="stage" id="stage">
+      <div class="frame" id="frame">
+        <img id="scImg" alt="">
+        <div class="ph" id="ph"><span class="ph-label"></span><span class="ph-file"></span></div>
+        <div class="overlay" id="overlay"></div>
+        <div class="counter" id="counter" hidden>000</div>
+      </div>
+    </figure>
+    <div class="paper" id="paper">
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="act" id="act"></div>
+      <button class="newline" id="newLine" hidden>새 대사 ↓</button>
+    </div>
+  </section>
+
+  <section id="card" class="screen card" hidden>
+    <p class="card-no" id="cardNo"></p>
+    <p class="card-title" id="cardTitle"></p>
+  </section>
+
+  <section id="mono" class="screen mono" hidden>
+    <div class="mono-body" id="monoBody"></div>
+    <button class="mono-next" id="monoNext">계속</button>
+  </section>
+
+  <section id="ending" class="screen ending" hidden>
+    <div class="ending-body">
+      <p class="ending-code" id="endCode"></p>
+      <h2 class="ending-title" id="endTitle"></h2>
+      <p class="ending-line" id="endLine"></p>
+      <p class="ending-note">엔딩 도감에 기록했다.</p>
+      <div class="ledger">
+        <button class="row" id="eDex">엔딩 도감</button>
+        <button class="row" id="eTitle">처음으로</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+    <div class="panel-box">
+      <header class="panel-head"><h2 id="panelTitle"></h2><button class="close" id="panelClose" aria-label="닫기">닫기</button></header>
+      <div class="panel-tabs" id="panelTabs"></div>
+      <div class="panel-body" id="panelBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/story.js"></script>
+<script src="js/core.js"></script>
+<script src="js/counter.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
