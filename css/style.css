@@ -465,3 +465,8 @@ button, .log, .stage, .mono, .card { touch-action: manipulation; }
 .paper { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 96px; }
 .ln.picked { color: rgba(236, 235, 228, .6); font-family: var(--hand); font-size: 20px; margin-top: -.2em; }
 .ln.picked b { font-weight: 400; }
+
+/* 스크롤 막대 숨김 — 휠·터치·자동 따라가기는 그대로 */
+html, body, .paper, .panel-body, .doc-table { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, .paper::-webkit-scrollbar,
+.panel-body::-webkit-scrollbar, .doc-table::-webkit-scrollbar { display: none; width: 0; height: 0; }
