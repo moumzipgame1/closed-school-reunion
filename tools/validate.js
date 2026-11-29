@@ -52,12 +52,14 @@ ok(icons.size === 6, `아이템 아이콘이 6종이 아님 (${icons.size})`);
 const imgDir = path.join(__dirname, '../assets/img');
 const present = fs.existsSync(imgDir) ? fs.readdirSync(imgDir).filter(f => /\.(png|jpe?g|webp)$/i.test(f)) : [];
 const expected = new Set(imgKeys.map(k => STORY.images[k].file));
-present.forEach(f => ok(expected.has(f), `assets/img/${f}는 그림 목록에 없는 파일명`));
+present.filter(f => !/^ui_/.test(f)).forEach(f => ok(expected.has(f), `assets/img/${f}는 그림 목록에 없는 파일명`));
 console.log(`  그림 파일: ${present.filter(f => expected.has(f)).length}/34개 있음 (없는 것은 자리표시로 표시)`);
 const webDir = path.join(imgDir, 'web');
 if (fs.existsSync(webDir)) {
   const web = new Set(fs.readdirSync(webDir));
   present.filter(f => expected.has(f)).forEach(f => ok(web.has(f.replace(/\.png$/, '.webp')), `${f}의 화면용 WebP가 없음 — tools/optimize_images.py 실행`));
+  // 화면 꾸밈용 칠판 그림 (메인 화면 · 선택창)
+  ['ui_title_board.webp', 'ui_choice_board.webp', 'ui_choice_surface.webp'].forEach(f => ok(web.has(f), `칠판 그림 ${f}가 없음`));
 }
 
 // ───── 2. 플레이 시뮬레이션 ─────
