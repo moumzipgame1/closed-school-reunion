@@ -50,6 +50,10 @@ node tools/validate.js
 - 숫자는 문서 `stats/closed-school-reunion`의 필드 `n`에 쌓인다. 읽기는 문서 GET, 쓰기는 `documents:commit`의 increment 변환(SDK 없음).
 - `projectId`나 `apiKey`를 비우면 집계가 꺼진다.
 
+## 고친 내용을 올릴 때
+
+`index.html`의 `?v=2` 숫자를 하나 올린다(모든 css·js 줄). 그래야 플레이어 브라우저가 예전 파일을 캐시에서 쓰지 않는다.
+
 ## 대사를 고친 뒤
 
 대사 문서를 markdown으로 내보낸 파일을 저장소 밖에 두고 실행한다. 문서의 줄이 바뀌면 `tools/build_story.py`의 줄 번호도 맞춰야 한다. 실행하면 쓰이지 않은 대사 줄을 알려 준다.
