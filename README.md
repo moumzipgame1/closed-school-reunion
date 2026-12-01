@@ -14,6 +14,7 @@
 | `js/config.js` | Firebase(Firestore) 설정 |
 | `js/counter.js` | 동창회가 열린 횟수 집계 |
 | `assets/img/` | 그림 파일 34개를 넣는 곳 |
+| `assets/img/originals/` | 그림 원본 PNG 보관 (장면 28장, 칠판 2장, 아이콘 시트 1장). 게임은 쓰지 않음 |
 | `tools/validate.js` | 자동 검증 |
 | `tools/build_story.py` | 대사 문서 → `js/story.js` 변환 |
 | `tools/optimize_images.py` | 그림 PNG → 화면용 WebP 만들기 |
